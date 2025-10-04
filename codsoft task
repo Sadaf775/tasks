@@ -1,0 +1,213 @@
+#Task 1 - Password Generator 
+import random
+
+# Define character sets
+lowercase = "abcdefghijklmnopqrstuvwxyz"
+uppercase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+digits = "1234567890"
+symbols = "!@#$%^&*()"
+
+# Ask user for password length
+length = int(input("Enter password length: "))
+
+# Ask user for complexity
+print("\nChoose password complexity:")
+print("1. Simple  (only lowercase letters)")
+print("2. Medium  (letters + digits)")
+print("3. Strong  (letters + digits + symbols)")
+choice = input("Enter choice (1/2/3): ")
+
+# Build character set based on choice
+if choice == "1":
+    chars = lowercase
+elif choice == "2":
+    chars = lowercase + uppercase + digits
+elif choice == "3":
+    chars = lowercase + uppercase + digits + symbols
+else:
+    print("Invalid choice, defaulting to strong.")
+    chars = lowercase + uppercase + digits + symbols
+
+# Generate password
+password = "".join(random.choice(chars) for _ in range(length))
+
+# Show result
+print(f"\nYour generated password is: {password}")
+
+OUTPUT:
+Enter password length: 8
+
+Choose password complexity:
+1. Simple  (only lowercase letters)
+2. Medium  (letters + digits)
+3. Strong  (letters + digits + symbols)
+Enter choice (1/2/3): 1
+
+Your generated password is: bgdyswlx
+
+#Task 2 - Rock-Paper-Scissors Game
+import random
+
+def get_computer_choice():
+    return random.choice(["rock", "paper", "scissors"])
+
+def determine_winner(user, computer):
+    if user == computer:
+        return "tie"
+    elif (user == "rock" and computer == "scissors") or \
+         (user == "scissors" and computer == "paper") or \
+         (user == "paper" and computer == "rock"):
+        return "user"
+    else:
+        return "computer"
+
+def play_game():
+    user_score = 0
+    computer_score = 0
+
+    print("Welcome to Rock-Paper-Scissors Game!")
+    print("Instructions: Type rock, paper, or scissors to play.\n")
+
+    while True:
+        # User input
+        user_choice = input("Enter your choice (rock/paper/scissors): ").lower()
+
+        if user_choice not in ["rock", "paper", "scissors"]:
+            print(" Invalid choice! Please try again.\n")
+            continue
+
+        # Computer choice
+        computer_choice = get_computer_choice()
+
+        # Show choices
+        print(f"\n You chose: {user_choice}")
+        print(f" Computer chose: {computer_choice}")
+
+        # Determine winner
+        winner = determine_winner(user_choice, computer_choice)
+
+        if winner == "tie":
+            print(" It's a tie!")
+        elif winner == "user":
+            print(" You win this round!")
+            user_score += 1
+        else:
+            print(" Computer wins this round!")
+            computer_score += 1
+
+        # Show scores
+        print(f"Score -> You: {user_score} | Computer: {computer_score}\n")
+
+        # Play again?
+        play_again = input(" Do you want to play again? (yes/no): ").lower()
+        if play_again != "yes":
+            print("\nThanks for playing! Final Score:")
+            print(f"You: {user_score} |  Computer: {computer_score}")
+            if user_score > computer_score:
+                print(" Congratulations, you are the overall winner!")
+            elif user_score < computer_score:
+                print("Computer wins overall. Better luck next time!")
+            else:
+                print("It's an overall tie!")
+            break
+
+if __name__ == "__main__":
+    play_game()
+
+OUTPUT :
+🎮 Welcome to Rock-Paper-Scissors Game!
+Instructions: Type rock, paper, or scissors to play.
+
+👉 Enter your choice (rock/paper/scissors): rock
+
+🧑 You chose: rock
+💻 Computer chose: scissors
+🎉 You win this round!
+📊 Score -> You: 1 | Computer: 0
+
+🔄 Do you want to play again? (yes/no): yes
+👉 Enter your choice (rock/paper/scissors): paper
+
+🧑 You chose: paper
+💻 Computer chose: paper
+🤝 It's a tie!
+📊 Score -> You: 1 | Computer: 0
+
+🔄 Do you want to play again? (yes/no): yes
+👉 Enter your choice (rock/paper/scissors): paper
+
+🧑 You chose: paper
+💻 Computer chose: scissors
+💻 Computer wins this round!
+📊 Score -> You: 1 | Computer: 1
+
+🔄 Do you want to play again? (yes/no): yes
+👉 Enter your choice (rock/paper/scissors): scissors
+
+🧑 You chose: scissors
+💻 Computer chose: paper
+🎉 You win this round!
+📊 Score -> You: 2 | Computer: 1
+
+🔄 Do you want to play again? (yes/no): no
+
+👋 Thanks for playing! Final Score:
+🧑 You: 2 | 💻 Computer: 1
+🏆 Congratulations, you are the overall winner!
+
+#Task 3 - Simple Calculator
+def calculator():
+    print("Simple Calculator")
+
+    try:
+        # Get user inputs
+        num1 = float(input("Enter the first number: "))
+        num2 = float(input("Enter the second number: "))
+
+        print("\nChoose an operation:")
+        print("1. Addition (+)")
+        print("2. Subtraction (-)")
+        print("3. Multiplication (*)")
+        print("4. Division (/)")
+
+        choice = input("Enter your choice (+, -, *, /): ")
+
+        # Perform calculation
+        if choice == '+':
+            result = num1 + num2
+        elif choice == '-':
+            result = num1 - num2
+        elif choice == '*':
+            result = num1 * num2
+        elif choice == '/':
+            if num2 != 0:
+                result = num1 / num2
+            else:
+                print("Error: Division by zero is not allowed.")
+                return
+        else:
+            print("Invalid operation choice.")
+            return
+
+        # Display result
+        print(f"\n Result: {num1} {choice} {num2} = {result}")
+
+    except ValueError:
+        print("Please enter valid numeric values.")
+
+if __name__ == "__main__":
+    calculator()
+
+OUTPUT :
+Simple Calculator
+Enter the first number: 9
+Enter the second number: 10
+
+Choose an operation:
+1. Addition (+)
+2. Subtraction (-)
+3. Multiplication (*)
+4. Division (/)
+Enter your choice (+, -, *, /): +
+
+ Result: 9.0 + 10.0 = 19.0
